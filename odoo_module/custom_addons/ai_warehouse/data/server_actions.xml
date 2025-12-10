@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server Action: Run AI Forecast -->
+    <record id="action_server_run_forecast" model="ir.actions.server">
+        <field name="name">Run AI Forecast</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+config = env['ai.warehouse.config'].search([], limit=1)
+if config:
+    config.action_run_forecast()
+        </field>
+    </record>
+
+    <!-- Server Action: Run AI Slotting -->
+    <record id="action_server_run_slotting" model="ir.actions.server">
+        <field name="name">Run AI Slotting</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+config = env['ai.warehouse.config'].search([], limit=1)
+if config:
+    config.action_run_slotting()
+        </field>
+    </record>
+</odoo>

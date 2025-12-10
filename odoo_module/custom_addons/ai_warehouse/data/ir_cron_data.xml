@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cron Job: Daily Forecast Update -->
+    <record id="ir_cron_ai_forecast" model="ir.cron">
+        <field name="name">AI: Daily Forecast Update</field>
+        <field name="model_id" ref="model_ai_warehouse_config"/>
+        <field name="state">code</field>
+        <field name="code">
+config = env['ai.warehouse.config'].search([], limit=1)
+if config and config.auto_sync:
+    config.action_run_forecast()
+        </field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Cron Job: Weekly Slotting Update -->
+    <record id="ir_cron_ai_slotting" model="ir.cron">
+        <field name="name">AI: Weekly Slotting Update</field>
+        <field name="model_id" ref="model_ai_warehouse_config"/>
+        <field name="state">code</field>
+        <field name="code">
+config = env['ai.warehouse.config'].search([], limit=1)
+if config and config.auto_sync:
+    config.action_run_slotting()
+        </field>
+        <field name="interval_number">7</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Quant Tree View with Expiry Risk -->
+    <record id="view_stock_quant_tree_expiry" model="ir.ui.view">
+        <field name="name">stock.quant.tree.expiry</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
+        <field name="arch" type="xml">
+            <field name="quantity" position="after">
+                <field name="x_days_to_expiry" optional="show"/>
+                <field name="x_expiry_risk_score" 
+                       widget="progressbar" 
+                       optional="show"/>
+                <field name="x_expiry_action" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Expiry Risk Dashboard Action -->
+    <record id="action_stock_quant_expiry_risk" model="ir.actions.act_window">
+        <field name="name">Expiry Risk Dashboard</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('x_expiry_risk_score', '>', 0.3)]</field>
+        <field name="context">{'search_default_internal_loc': 1}</field>
+    </record>
+</odoo>

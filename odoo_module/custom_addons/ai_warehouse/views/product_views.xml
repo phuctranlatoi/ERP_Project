@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product Form View Extension -->
+    <record id="view_product_form_ai" model="ir.ui.view">
+        <field name="name">product.product.form.ai</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="AI Warehouse" name="ai_warehouse">
+                    <group>
+                        <group string="AI Clustering">
+                            <field name="x_ai_cluster"/>
+                            <field name="x_recommended_zone"/>
+                            <field name="x_sales_frequency"/>
+                        </group>
+                        <group string="AI Forecasting">
+                            <field name="x_forecast_qty"/>
+                            <field name="x_forecast_date"/>
+                            <field name="x_total_sales_qty"/>
+                        </group>
+                    </group>
+                    <group>
+                        <button name="action_run_ai_clustering" 
+                                string="Run AI Clustering" 
+                                type="object" 
+                                class="btn-primary"/>
+                        <button name="action_run_ai_forecast" 
+                                string="Run AI Forecast" 
+                                type="object" 
+                                class="btn-secondary"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <!-- Product Tree View Extension -->
+    <record id="view_product_tree_ai" model="ir.ui.view">
+        <field name="name">product.product.tree.ai</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="x_ai_cluster" optional="show"/>
+                <field name="x_forecast_qty" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

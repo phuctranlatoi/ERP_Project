@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+.env
+
+# AI Models
+*.pkl
+*.h5
+*.joblib
+
+# Data
+*.csv
+*.xlsx
+!data_engineering/samples/*.csv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Docker
+docker/odoo-data/
+docker/postgres-data/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- AI Config Form View -->
+    <record id="view_ai_config_form" model="ir.ui.view">
+        <field name="name">ai.warehouse.config.form</field>
+        <field name="model">ai.warehouse.config</field>
+        <field name="arch" type="xml">
+            <form string="AI Configuration">
+                <sheet>
+                    <group>
+                        <group string="API Settings">
+                            <field name="api_url"/>
+                            <field name="api_timeout"/>
+                            <field name="auto_sync"/>
+                        </group>
+                        <group string="Status">
+                            <field name="last_sync_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <button name="action_test_connection" 
+                                string="Test Connection" 
+                                type="object" 
+                                class="btn-info"/>
+                        <button name="action_run_forecast" 
+                                string="Run Forecast" 
+                                type="object" 
+                                class="btn-primary"/>
+                        <button name="action_run_slotting" 
+                                string="Run Slotting" 
+                                type="object" 
+                                class="btn-secondary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- AI Config Action -->
+    <record id="action_ai_config" model="ir.actions.act_window">
+        <field name="name">AI Configuration</field>
+        <field name="res_model">ai.warehouse.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+</odoo>

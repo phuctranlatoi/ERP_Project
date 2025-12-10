@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_ai_warehouse_root"
+              name="AI Warehouse"
+              web_icon="ai_warehouse,static/description/icon.png"
+              sequence="100"/>
+
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_ai_dashboard"
+              name="Dashboard"
+              parent="menu_ai_warehouse_root"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_expiry_risk"
+              name="Expiry Risk"
+              parent="menu_ai_dashboard"
+              action="action_stock_quant_expiry_risk"
+              sequence="10"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_ai_config"
+              name="Configuration"
+              parent="menu_ai_warehouse_root"
+              sequence="90"/>
+
+    <menuitem id="menu_ai_config_settings"
+              name="AI Settings"
+              parent="menu_ai_config"
+              action="action_ai_config"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  odoo:
+    image: odoo:17.0
+    container_name: odoo_warehouse
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./odoo-data:/var/lib/odoo
+      - ../odoo_module/custom_addons:/mnt/extra-addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+
+  db:
+    image: postgres:15
+    container_name: postgres_warehouse
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  ai_service:
+    build:
+      context: ../ai_services
+      dockerfile: Dockerfile
+    container_name: ai_warehouse
+    ports:
+      - "8000:8000"
+    environment:
+      - ODOO_URL=http://odoo:8069
+      - ODOO_DB=odoo_warehouse
+    depends_on:
+      - odoo
