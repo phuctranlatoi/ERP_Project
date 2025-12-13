@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" 
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" 
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" 
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI" 
+                  id="Definitions_1" 
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+  
+  <bpmn:process id="ProcurementProcess" name="Procurement Process" isExecutable="true">
+    
+    <!-- Start Event -->
+    <bpmn:startEvent id="StartEvent_1" name="Procurement Needed">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    
+    <!-- Check Inventory -->
+    <bpmn:task id="Task_CheckInventory" name="Kiểm tra tồn kho">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- AI Forecast -->
+    <bpmn:task id="Task_AIForecast" name="AI Forecast&#10;(Dự báo nhu cầu)">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Create Purchase Request -->
+    <bpmn:task id="Task_CreatePR" name="Tạo Purchase Request">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Approve PR -->
+    <bpmn:task id="Task_ApprovePR" name="Duyệt PR">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Create Purchase Order -->
+    <bpmn:task id="Task_CreatePO" name="Tạo Purchase Order">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Send to Supplier -->
+    <bpmn:task id="Task_SendSupplier" name="Gửi NCC">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Receive Goods -->
+    <bpmn:task id="Task_ReceiveGoods" name="Nhận hàng">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- AI Slotting -->
+    <bpmn:task id="Task_AISlotting" name="AI Slotting&#10;(Gợi ý vị trí)">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Stock In -->
+    <bpmn:task id="Task_StockIn" name="Nhập kho">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- End Event -->
+    <bpmn:endEvent id="EndEvent_1" name="Procurement Complete">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_CheckInventory" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_CheckInventory" targetRef="Task_AIForecast" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_AIForecast" targetRef="Task_CreatePR" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_CreatePR" targetRef="Task_ApprovePR" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_ApprovePR" targetRef="Task_CreatePO" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_CreatePO" targetRef="Task_SendSupplier" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_SendSupplier" targetRef="Task_ReceiveGoods" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_ReceiveGoods" targetRef="Task_AISlotting" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_AISlotting" targetRef="Task_StockIn" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_StockIn" targetRef="EndEvent_1" />
+    
+  </bpmn:process>
+  
+</bpmn:definitions>
